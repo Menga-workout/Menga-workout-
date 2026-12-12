@@ -15,7 +15,7 @@ export default function Home() {
   const w = workoutOfTheDay()
   const hasHistory = historyStore.use().length > 0
   return (
-    <Screen title="Ciao! 👋" subtitle="Pronto per allenarti a casa?">
+    <Screen title="Menga Workout" subtitle="Ciao! 👋 Pronto per allenarti a casa?">
       <div className="card">
         <h2>Allenamento di oggi</h2>
         <p className="muted">{w.name} · ~{Math.round(estimateSeconds(w) / 60)} min</p>
