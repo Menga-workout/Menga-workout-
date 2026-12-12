@@ -21,6 +21,6 @@ Ogni push su `main` pubblica l'app su GitHub Pages tramite `.github/workflows/de
 ## Roadmap MVP
 
 1. Scheletro, navigazione e deploy ✅
-2. Player con timer (lavoro/recupero, beep, vibrazione, schermo acceso)
+2. Player con timer (lavoro/recupero, beep, vibrazione, schermo acceso) ✅
 3. Libreria esercizi e schede (pronte e personalizzate)
 4. Storico con calendario e statistiche
