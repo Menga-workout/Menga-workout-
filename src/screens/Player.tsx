@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { exercises } from '../data/exercises'
 import type { Workout } from '../data/types'
 import { findWorkout } from '../data/workouts'
+import { addSession } from '../data/history'
 import { buildTimeline, formatTime } from '../player/timeline'
 import { usePlayer } from '../player/usePlayer'
 import { unlockAudio } from '../player/feedback'
@@ -19,7 +20,9 @@ export default function Player() {
 function PlayerView({ workout }: { workout: Workout }) {
   const navigate = useNavigate()
   const phases = useMemo(() => buildTimeline(workout), [workout])
-  const p = usePlayer(phases)
+  const p = usePlayer(phases, (durationSec) =>
+    addSession({ workoutId: workout.id, workoutName: workout.name, finishedAt: new Date().toISOString(), durationSec }),
+  )
   useWakeLock(p.running)
 
   const close = () => navigate('/')
@@ -30,6 +33,7 @@ function PlayerView({ workout }: { workout: Workout }) {
         <div className="player__emoji">🎉</div>
         <h1>Allenamento completato!</h1>
         <p className="muted">{workout.name} · {formatTime(p.elapsedTotal)}</p>
+        <p className="muted small">Salvato nello storico.</p>
         <button className="button button--wide" onClick={close}>Torna alla Home</button>
       </section>
     )
