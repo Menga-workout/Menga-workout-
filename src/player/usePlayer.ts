@@ -6,7 +6,12 @@ import { beep, vibrate } from './feedback'
  * Stato del player. Il tempo residuo si calcola da un istante di fine (Date.now),
  * così il timer resta preciso anche se il browser rallenta gli intervalli.
  */
-export function usePlayer(phases: Phase[]) {
+export function usePlayer(phases: Phase[], onFinish?: (durationSec: number) => void) {
+  const onFinishRef = useRef(onFinish)
+  useEffect(() => {
+    onFinishRef.current = onFinish
+  })
+  const finishedRef = useRef(false)
   const [index, setIndex] = useState(0)
   const [running, setRunning] = useState(false)
   const [finished, setFinished] = useState(false)
@@ -22,10 +27,14 @@ export function usePlayer(phases: Phase[]) {
   const goTo = useCallback(
     (next: number) => {
       if (next >= phases.length) {
+        if (finishedRef.current) return
+        finishedRef.current = true
         setRunning(false)
         setFinished(true)
         endAt.current = null
-        if (startedAt.current) setElapsedTotal((Date.now() - startedAt.current) / 1000)
+        const elapsed = startedAt.current ? (Date.now() - startedAt.current) / 1000 : 0
+        setElapsedTotal(elapsed)
+        onFinishRef.current?.(elapsed)
         beep('done')
         vibrate([200, 100, 200, 100, 400])
         return

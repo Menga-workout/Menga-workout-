@@ -1,47 +1,24 @@
-import { useCallback, useSyncExternalStore } from 'react'
 import { presetWorkouts } from './presets'
+import { createStore } from './storage'
 import type { Workout } from './types'
 
 // Le schede personalizzate restano sul telefono, nel localStorage del browser.
-const KEY = 'menga.customWorkouts.v1'
-const listeners = new Set<() => void>()
-let cache: Workout[] | null = null
-
-function read(): Workout[] {
-  if (cache) return cache
-  try {
-    cache = JSON.parse(localStorage.getItem(KEY) ?? '[]') as Workout[]
-  } catch {
-    cache = []
-  }
-  return cache
-}
-
-function write(list: Workout[]) {
-  cache = list
-  localStorage.setItem(KEY, JSON.stringify(list))
-  listeners.forEach((l) => l())
-}
-
-function subscribe(l: () => void) {
-  listeners.add(l)
-  return () => listeners.delete(l)
-}
+export const customWorkoutsStore = createStore<Workout[]>('menga.customWorkouts.v1', [])
 
 export function useCustomWorkouts() {
-  const list = useSyncExternalStore(subscribe, read)
-  const save = useCallback((w: Workout) => {
-    const cur = read()
+  const list = customWorkoutsStore.use()
+  const save = (w: Workout) => {
+    const cur = customWorkoutsStore.get()
     const exists = cur.some((x) => x.id === w.id)
-    write(exists ? cur.map((x) => (x.id === w.id ? w : x)) : [...cur, w])
-  }, [])
-  const remove = useCallback((id: string) => write(read().filter((x) => x.id !== id)), [])
+    customWorkoutsStore.set(exists ? cur.map((x) => (x.id === w.id ? w : x)) : [...cur, w])
+  }
+  const remove = (id: string) => customWorkoutsStore.set(customWorkoutsStore.get().filter((x) => x.id !== id))
   return { list, save, remove }
 }
 
 export function findWorkout(id: string | undefined): Workout | undefined {
   if (!id) return undefined
-  return presetWorkouts.find((w) => w.id === id) ?? read().find((w) => w.id === id)
+  return presetWorkouts.find((w) => w.id === id) ?? customWorkoutsStore.get().find((w) => w.id === id)
 }
 
 /** Stima della durata in secondi (circa 3 s per ripetizione). */

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import Screen, { Placeholder } from '../components/Screen'
 import { presetWorkouts } from '../data/presets'
 import { estimateSeconds } from '../data/workouts'
+import { historyStore } from '../data/history'
+import { SessionList } from './History'
 
 // Suggerimento del giorno: ruota tra le schede pronte.
 function workoutOfTheDay() {
@@ -11,6 +13,7 @@ function workoutOfTheDay() {
 
 export default function Home() {
   const w = workoutOfTheDay()
+  const hasHistory = historyStore.use().length > 0
   return (
     <Screen title="Ciao! 👋" subtitle="Pronto per allenarti a casa?">
       <div className="card">
@@ -20,7 +23,7 @@ export default function Home() {
       </div>
       <Link to="/schede" className="button button--ghost">Scegli un'altra scheda</Link>
       <h2 className="section-title">Ultimi allenamenti</h2>
-      <Placeholder>Qui vedrai gli ultimi allenamenti completati.</Placeholder>
+      {hasHistory ? <SessionList limit={3} /> : <Placeholder>Qui vedrai gli ultimi allenamenti completati.</Placeholder>}
     </Screen>
   )
 }
