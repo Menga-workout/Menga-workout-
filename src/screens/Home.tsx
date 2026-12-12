@@ -1,14 +1,24 @@
 import { Link } from 'react-router-dom'
 import Screen, { Placeholder } from '../components/Screen'
+import { presetWorkouts } from '../data/presets'
+import { estimateSeconds } from '../data/workouts'
+
+// Suggerimento del giorno: ruota tra le schede pronte.
+function workoutOfTheDay() {
+  const day = Math.floor(Date.now() / 86_400_000)
+  return presetWorkouts[day % presetWorkouts.length]
+}
 
 export default function Home() {
+  const w = workoutOfTheDay()
   return (
     <Screen title="Ciao! 👋" subtitle="Pronto per allenarti a casa?">
       <div className="card">
         <h2>Allenamento di oggi</h2>
-        <p className="muted">Full body 20 min · corpo libero</p>
-        <Link to="/player" className="button">Inizia</Link>
+        <p className="muted">{w.name} · ~{Math.round(estimateSeconds(w) / 60)} min</p>
+        <Link to={`/player/${w.id}`} className="button">Inizia</Link>
       </div>
+      <Link to="/schede" className="button button--ghost">Scegli un'altra scheda</Link>
       <h2 className="section-title">Ultimi allenamenti</h2>
       <Placeholder>Qui vedrai gli ultimi allenamenti completati.</Placeholder>
     </Screen>

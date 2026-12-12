@@ -6,6 +6,7 @@ import Exercises from './screens/Exercises'
 import Player from './screens/Player'
 import History from './screens/History'
 import Settings from './screens/Settings'
+import WorkoutEditor from './screens/WorkoutEditor'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -19,7 +20,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/schede" element={<Workouts />} />
           <Route path="/esercizi" element={<Exercises />} />
-          <Route path="/player" element={<Player />} />
+          <Route path="/schede/nuova" element={<WorkoutEditor />} />
+          <Route path="/schede/:id" element={<WorkoutEditor />} />
+          <Route path="/player/:id" element={<Player />} />
           <Route path="/storico" element={<History />} />
           <Route path="/impostazioni" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
