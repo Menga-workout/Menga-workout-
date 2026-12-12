@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import Screen from '../components/Screen'
+import ExerciseVideo from '../components/ExerciseVideo'
+import { exerciseVideos } from '../data/videos'
 import { exerciseList, levelLabels, muscleLabels } from '../data/exercises'
 import type { Muscle } from '../data/types'
 
@@ -28,9 +30,17 @@ export default function Exercises() {
                 <strong>{e.name}</strong>
                 <span className="muted small">{e.muscles.map((m) => muscleLabels[m]).join(' · ')}</span>
               </span>
-              <span className={`badge badge--${e.level}`}>{levelLabels[e.level]}</span>
+              <span className="row__meta">
+                {exerciseVideos[e.id] && <span className="video-tag" aria-label="Con video">▶</span>}
+                <span className={`badge badge--${e.level}`}>{levelLabels[e.level]}</span>
+              </span>
             </button>
-            {open === e.id && <p className="row__detail">{e.description}</p>}
+            {open === e.id && (
+              <div className="row__detail">
+                <p>{e.description}</p>
+                <ExerciseVideo exercise={e} />
+              </div>
+            )}
           </li>
         ))}
       </ul>

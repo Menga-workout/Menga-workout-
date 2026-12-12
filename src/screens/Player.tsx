@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import ExerciseVideo from '../components/ExerciseVideo'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { exercises } from '../data/exercises'
 import type { Workout } from '../data/types'
@@ -26,6 +27,11 @@ function PlayerView({ workout }: { workout: Workout }) {
     markChallengeDay(workout.id)
   })
   useWakeLock(p.running)
+  const [showVideo, setShowVideo] = useState(false)
+  const openVideo = () => {
+    if (p.running) p.toggle() // il timer si mette in pausa mentre guardi il video
+    setShowVideo(true)
+  }
 
   const close = () => navigate('/')
 
@@ -64,6 +70,7 @@ function PlayerView({ workout }: { workout: Workout }) {
         <p className="player__phase">{label}</p>
         {phase.type !== 'work' && <p className="muted">Prossimo</p>}
         <h1 className="player__exercise"><span aria-hidden="true">{ex.icon}</span> {ex.name}</h1>
+        <button className="pill pill--video" onClick={openVideo}>▶ Guarda il video</button>
 
         {timed ? (
           <div className="player__ring" style={{ ['--p' as string]: progress }}>
@@ -88,6 +95,20 @@ function PlayerView({ workout }: { workout: Workout }) {
         )}
         <button className="ctrl" onClick={() => { unlockAudio(); p.next() }} aria-label="Salta">⏭</button>
       </footer>
+
+      {showVideo && (
+        <div className="sheet" role="dialog" aria-label={`Video: ${ex.name}`} onClick={() => setShowVideo(false)}>
+          <div className="sheet__body" onClick={(e) => e.stopPropagation()}>
+            <div className="card__head">
+              <h2>{ex.name}</h2>
+              <button className="player__close" onClick={() => setShowVideo(false)} aria-label="Chiudi video">✕</button>
+            </div>
+            <p className="muted small">{ex.description}</p>
+            <ExerciseVideo exercise={ex} autoplay />
+            <p className="muted small">Il timer è in pausa: chiudi il video e premi ▶ per riprendere.</p>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
