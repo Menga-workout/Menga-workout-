@@ -9,7 +9,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/icon-192.png'],
+      workbox: { globPatterns: ['**/*.{js,css,html,png,jpg,woff2}'] },
+      includeAssets: ['favicon.png', 'icons/*.png', 'icons/*.jpg'],
       manifest: {
         name: 'Menga Workout',
         short_name: 'Menga Workout',
@@ -19,12 +20,12 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#16181d',
-        theme_color: '#16181d',
+        background_color: '#1f242a',
+        theme_color: '#1f242a',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

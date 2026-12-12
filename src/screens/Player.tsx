@@ -30,6 +30,7 @@ function PlayerView({ workout }: { workout: Workout }) {
   if (p.finished) {
     return (
       <section className="player player--done">
+        <img className="wordmark" src={`${import.meta.env.BASE_URL}icons/wordmark.jpg`} alt="Menga Workout" />
         <div className="player__emoji">🎉</div>
         <h1>Allenamento completato!</h1>
         <p className="muted">{workout.name} · {formatTime(p.elapsedTotal)}</p>
