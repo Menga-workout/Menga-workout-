@@ -12,7 +12,7 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'icons/icon-192.png'],
       manifest: {
         name: 'Menga Workout',
-        short_name: 'Workout',
+        short_name: 'Menga Workout',
         description: 'Allenamenti a corpo libero da fare a casa, con timer e storico.',
         lang: 'it',
         start_url: './',
