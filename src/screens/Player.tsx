@@ -1,16 +1,24 @@
 import { useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { exercises, sampleWorkout } from '../data/sample'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { exercises } from '../data/exercises'
+import type { Workout } from '../data/types'
+import { findWorkout } from '../data/workouts'
 import { buildTimeline, formatTime } from '../player/timeline'
 import { usePlayer } from '../player/usePlayer'
 import { unlockAudio } from '../player/feedback'
 import { useWakeLock } from '../player/useWakeLock'
 
-const workout = sampleWorkout
-
 export default function Player() {
+  const { id } = useParams()
+  const workout = findWorkout(id)
+  if (!workout) return <Navigate to="/schede" replace />
+  // key: se cambia scheda, il player riparte da zero.
+  return <PlayerView key={workout.id} workout={workout} />
+}
+
+function PlayerView({ workout }: { workout: Workout }) {
   const navigate = useNavigate()
-  const phases = useMemo(() => buildTimeline(workout), [])
+  const phases = useMemo(() => buildTimeline(workout), [workout])
   const p = usePlayer(phases)
   useWakeLock(p.running)
 
