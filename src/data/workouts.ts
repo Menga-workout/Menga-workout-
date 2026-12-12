@@ -1,4 +1,8 @@
 import { presetWorkouts } from './presets'
+import { focusWorkout, focusMuscles, levels } from './focus'
+import { challengeWorkout, parseChallengeWorkoutId } from './challenges'
+import { levelLabels, muscleLabels } from './exercises'
+import type { Level, Muscle } from './types'
 import { createStore } from './storage'
 import type { Workout } from './types'
 
@@ -18,6 +22,13 @@ export function useCustomWorkouts() {
 
 export function findWorkout(id: string | undefined): Workout | undefined {
   if (!id) return undefined
+  const focus = /^focus-(\w+)-(\w+)$/.exec(id)
+  if (focus && focusMuscles.includes(focus[1] as Muscle) && levels.includes(focus[2] as Level)) {
+    const w = focusWorkout(focus[1] as Muscle, focus[2] as Level)
+    return { ...w, name: `${muscleLabels[focus[1] as Muscle]} ${levelLabels[focus[2] as Level].toLowerCase()}` }
+  }
+  const ch = parseChallengeWorkoutId(id)
+  if (ch) return challengeWorkout(ch.challenge, ch.day)
   return presetWorkouts.find((w) => w.id === id) ?? customWorkoutsStore.get().find((w) => w.id === id)
 }
 

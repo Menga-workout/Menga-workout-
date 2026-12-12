@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Screen, { Placeholder } from '../components/Screen'
-import { dayKey, formatDuration, formatWhen, historyStore, startOfWeek, streak } from '../data/history'
+import { bestStreak, dayKey, formatDuration, formatWhen, historyStore, streak } from '../data/history'
+import { estimateKcal } from '../data/weight'
+import WeightCard from '../components/WeightCard'
 
 const weekdays = ['L', 'M', 'M', 'G', 'V', 'S', 'D']
 const monthFmt = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' })
@@ -10,9 +12,9 @@ export default function History() {
   const [now] = useState(() => new Date())
   const [month, setMonth] = useState(() => new Date(now.getFullYear(), now.getMonth(), 1))
 
-  const weekStart = startOfWeek(now).getTime()
-  const thisWeek = sessions.filter((s) => new Date(s.finishedAt).getTime() >= weekStart)
-  const weekMinutes = Math.round(thisWeek.reduce((t, s) => t + s.durationSec, 0) / 60)
+  const totalSec = sessions.reduce((t, s) => t + s.durationSec, 0)
+  const current = streak(sessions, now)
+  const best = bestStreak(sessions)
 
   // Giorni del mese con almeno un allenamento.
   const counts = new Map<string, number>()
@@ -27,10 +29,10 @@ export default function History() {
 
   return (
     <Screen title="Progressi" subtitle="I tuoi allenamenti completati">
-      <div className="stats">
-        <div className="stat"><strong>{thisWeek.length}</strong><span>questa settimana</span></div>
-        <div className="stat"><strong>{weekMinutes}</strong><span>minuti</span></div>
-        <div className="stat"><strong>{streak(sessions, now)}</strong><span>giorni di fila</span></div>
+      <div className="card summary">
+        <div className="stat2"><span className="stat2__icon">🏅</span><strong>{sessions.length}</strong><span>allenamenti</span></div>
+        <div className="stat2"><span className="stat2__icon">🔥</span><strong>{estimateKcal(totalSec)}</strong><span>kcal (stima)</span></div>
+        <div className="stat2"><span className="stat2__icon">⏱️</span><strong>{Math.round(totalSec / 60)}</strong><span>minuti</span></div>
       </div>
 
       <div className="card">
@@ -53,7 +55,13 @@ export default function History() {
             )
           })}
         </div>
+        <div className="records">
+          <div><span className="muted">Serie di giorni</span><strong>🔥 {current}</strong></div>
+          <div className="records__r"><span className="muted">Record personale</span><strong>{best} {best === 1 ? 'giorno' : 'giorni'}</strong></div>
+        </div>
       </div>
+
+      <WeightCard />
 
       <h2 className="section-title">Allenamenti</h2>
       {sessions.length === 0 && <Placeholder>Completa un allenamento e lo vedrai qui.</Placeholder>}
