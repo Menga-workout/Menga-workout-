@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Screen, { Placeholder } from '../components/Screen'
 import WorkoutCard from '../components/WorkoutCard'
+import FocusBody from '../components/FocusBody'
 import { presetWorkouts } from '../data/presets'
 import { useCustomWorkouts } from '../data/workouts'
 
@@ -11,9 +12,11 @@ export default function Workouts() {
 
   return (
     <Screen title="Schede" subtitle="Schede pronte e create da te">
+      <FocusBody />
+
+      <h2 className="section-title">Allenamento personalizzato</h2>
       <Link to="/schede/nuova" className="button">＋ Crea una scheda</Link>
 
-      <h2 className="section-title">Le tue schede</h2>
       {list.length === 0 && <Placeholder>Non hai ancora creato schede.</Placeholder>}
       {list.map((w) =>
         confirm === w.id ? (

@@ -53,3 +53,17 @@ export const formatWhen = (iso: string) => {
   const d = new Date(iso)
   return `${dateFmt.format(d)} · ${timeFmt.format(d)}`
 }
+
+/** Serie più lunga di giorni consecutivi con almeno un allenamento. */
+export function bestStreak(sessions: Session[]): number {
+  const days = [...new Set(sessions.map((s) => dayKey(new Date(s.finishedAt))))].sort()
+  let best = 0, run = 0, prev: Date | null = null
+  for (const k of days) {
+    const [y, m, d] = k.split('-').map(Number)
+    const cur = new Date(y, m - 1, d)
+    run = prev && Math.round((cur.getTime() - prev.getTime()) / 86_400_000) === 1 ? run + 1 : 1
+    best = Math.max(best, run)
+    prev = cur
+  }
+  return best
+}

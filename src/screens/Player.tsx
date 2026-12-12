@@ -4,6 +4,7 @@ import { exercises } from '../data/exercises'
 import type { Workout } from '../data/types'
 import { findWorkout } from '../data/workouts'
 import { addSession } from '../data/history'
+import { markChallengeDay } from '../data/challenges'
 import { buildTimeline, formatTime } from '../player/timeline'
 import { usePlayer } from '../player/usePlayer'
 import { unlockAudio } from '../player/feedback'
@@ -20,9 +21,10 @@ export default function Player() {
 function PlayerView({ workout }: { workout: Workout }) {
   const navigate = useNavigate()
   const phases = useMemo(() => buildTimeline(workout), [workout])
-  const p = usePlayer(phases, (durationSec) =>
-    addSession({ workoutId: workout.id, workoutName: workout.name, finishedAt: new Date().toISOString(), durationSec }),
-  )
+  const p = usePlayer(phases, (durationSec) => {
+    addSession({ workoutId: workout.id, workoutName: workout.name, finishedAt: new Date().toISOString(), durationSec })
+    markChallengeDay(workout.id)
+  })
   useWakeLock(p.running)
 
   const close = () => navigate('/')

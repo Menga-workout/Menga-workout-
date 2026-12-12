@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { presetWorkouts } from '../data/presets'
 import { estimateSeconds } from '../data/workouts'
-import { dayKey, historyStore, startOfWeek } from '../data/history'
+import { dayKey, historyStore } from '../data/history'
+import WeeklyGoal from '../components/WeeklyGoal'
+import ChallengeCarousel from '../components/ChallengeCarousel'
 import { SessionList } from './History'
 
 const minutesOf = (id: string) => {
@@ -19,20 +21,8 @@ export default function Home() {
 
   // Suggerimento del giorno: ruota tra le schede pronte.
   const featured = presetWorkouts[Math.floor(now.getTime() / 86_400_000) % presetWorkouts.length]
-  const doneDays = new Set(sessions.map((s) => dayKey(new Date(s.finishedAt))))
   const todayKey = dayKey(now)
   const doneToday = new Set(sessions.filter((s) => dayKey(new Date(s.finishedAt)) === todayKey).map((s) => s.workoutId))
-
-  // Ultimi 7 giorni, da 6 giorni fa a oggi.
-  const last7 = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (6 - i))
-    return { key: dayKey(d), label: 'DLMMGVS'[d.getDay()] }
-  })
-  const weekStart = startOfWeek(now).getTime()
-  const week = sessions.filter((s) => new Date(s.finishedAt).getTime() >= weekStart)
-  const weekMin = Math.round(week.reduce((t, s) => t + s.durationSec, 0) / 60)
-  const activeDays = last7.filter((d) => doneDays.has(d.key)).length
-
   const categories = presetWorkouts.filter((w) => maxMin == null || minutesOf(w.id) <= maxMin)
 
   return (
@@ -47,30 +37,10 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="card streak">
-        <div>
-          <p className="streak__title">{activeDays}/7 giorni attivi</p>
-          <div className="streak__dots">
-            {last7.map((d) => (
-              <span key={d.key} className={`dot ${doneDays.has(d.key) ? 'dot--done' : ''} ${d.key === todayKey ? 'dot--today' : ''}`}
-                title={d.key}>
-                {doneDays.has(d.key) ? '✓' : d.label}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="kpis">
-          <div className="kpi"><strong>{weekMin}</strong><span>min</span></div>
-          <div className="kpi"><strong>{week.length}</strong><span>allen.</span></div>
-        </div>
-      </div>
+      <WeeklyGoal now={now} />
 
-      <div className="chips">
-        <button className={`chip ${maxMin == null ? 'chip--on' : ''}`} onClick={() => setMaxMin(null)}>Tutte</button>
-        {durationFilters.map((m) => (
-          <button key={m} className={`chip ${maxMin === m ? 'chip--on' : ''}`} onClick={() => setMaxMin(m)}>≤ {m} min</button>
-        ))}
-      </div>
+      <h2 className="section-title">Sfide</h2>
+      <ChallengeCarousel />
 
       <h2 className="section-title">Allenamento di oggi</h2>
       <div className="card featured">
@@ -83,6 +53,13 @@ export default function Home() {
       </div>
 
       <h2 className="section-title">Categorie</h2>
+      <div className="chips">
+        <button className={`chip ${maxMin == null ? 'chip--on' : ''}`} onClick={() => setMaxMin(null)}>Tutte</button>
+        {durationFilters.map((m) => (
+          <button key={m} className={`chip ${maxMin === m ? 'chip--on' : ''}`} onClick={() => setMaxMin(m)}>≤ {m} min</button>
+        ))}
+      </div>
+
       <div className="cat-grid">
         {categories.map((w) => (
           <Link key={w.id} to={`/player/${w.id}`} className="cat">
