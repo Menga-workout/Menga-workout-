@@ -26,11 +26,11 @@ export default function History() {
   const shift = (d: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + d, 1))
 
   return (
-    <Screen title="Storico" subtitle="I tuoi allenamenti completati">
+    <Screen title="Progressi" subtitle="I tuoi allenamenti completati">
       <div className="stats">
         <div className="stat"><strong>{thisWeek.length}</strong><span>questa settimana</span></div>
         <div className="stat"><strong>{weekMinutes}</strong><span>minuti</span></div>
-        <div className="stat"><strong>{streak(sessions, now)}🔥</strong><span>giorni di fila</span></div>
+        <div className="stat"><strong>{streak(sessions, now)}</strong><span>giorni di fila</span></div>
       </div>
 
       <div className="card">
@@ -69,7 +69,7 @@ export function SessionList({ limit }: { limit: number }) {
     <ul className="list">
       {sessions.slice(0, limit).map((s) => (
         <li key={s.id} className="row row--static">
-          <span className="row__icon" aria-hidden="true">✅</span>
+          <span className="row__icon" aria-hidden="true"><span className="check">✓</span></span>
           <span className="row__body">
             <strong>{s.workoutName}</strong>
             <span className="muted small">{formatWhen(s.finishedAt)}</span>

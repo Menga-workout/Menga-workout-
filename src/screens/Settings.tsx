@@ -33,7 +33,7 @@ export default function Settings() {
   }
 
   return (
-    <Screen title="Impostazioni">
+    <Screen title="Profilo" subtitle="Impostazioni e dati">
       <div className="card">
         <Toggle label="Suoni" hint="Beep al cambio esercizio e negli ultimi 3 secondi" on={settings.sound}
           onChange={(sound) => settingsStore.set({ ...settings, sound })} />
@@ -54,6 +54,7 @@ export default function Settings() {
           <button className="button button--ghost" onClick={() => setConfirmClear(true)} disabled={sessions.length === 0}>Cancella lo storico</button>
         )}
       </div>
+      <img className="wordmark" src={`${import.meta.env.BASE_URL}icons/wordmark.jpg`} alt="Menga Workout" />
     </Screen>
   )
 }
