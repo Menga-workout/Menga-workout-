@@ -6,6 +6,7 @@ import { dayKey, historyStore } from '../data/history'
 import WeeklyGoal from '../components/WeeklyGoal'
 import ChallengeCarousel from '../components/ChallengeCarousel'
 import { SessionList } from './History'
+import { gymPlanStore, planTitle } from '../gym/plan'
 
 const minutesOf = (id: string) => {
   const w = presetWorkouts.find((x) => x.id === id)!
@@ -16,6 +17,7 @@ const base = import.meta.env.BASE_URL
 
 export default function Home() {
   const sessions = historyStore.use()
+  const gymPlan = gymPlanStore.use()
   const [now] = useState(() => new Date())
   const [maxMin, setMaxMin] = useState<number | null>(null)
 
@@ -51,6 +53,17 @@ export default function Home() {
         {doneToday.has(featured.id) && <span className="pill pill--success">✓ Completato oggi</span>}
         <Link to={`/player/${featured.id}`} className="button">Inizia allenamento</Link>
       </div>
+
+      <Link to="/palestra" className="row focus-row">
+        <span className="focus-row__badge" aria-hidden="true">🏋️</span>
+        <span className="row__body">
+          <strong className="upper">{gymPlan ? 'In palestra' : 'Vai in palestra?'}</strong>
+          <span className="muted small">
+            {gymPlan ? `${planTitle(gymPlan)} · prossimo: ${gymPlan.days[gymPlan.nextDay]?.name ?? ''}` : 'Crea una scheda che cresce con te'}
+          </span>
+        </span>
+        <span className="muted">›</span>
+      </Link>
 
       <h2 className="section-title">Categorie</h2>
       <div className="chips">
