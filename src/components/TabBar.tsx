@@ -4,6 +4,7 @@ import Icon from './Icon'
 const tabs = [
   { to: '/', label: 'Home', icon: 'home' },
   { to: '/schede', label: 'Schede', icon: 'dumbbell' },
+  { to: '/palestra', label: 'Palestra', icon: 'kettlebell' },
   { to: '/esercizi', label: 'Esercizi', icon: 'body' },
   { to: '/storico', label: 'Progressi', icon: 'chart' },
   { to: '/impostazioni', label: 'Profilo', icon: 'user' },
