@@ -3,7 +3,7 @@ import { exerciseVideos } from '../data/videos'
 import { gymVideos } from '../gym/videos'
 
 /** Id del video YouTube di un esercizio (a corpo libero o da palestra), se c'è. */
-export const videoIdFor = (exerciseId: string): string | undefined => exerciseVideos[exerciseId] ?? gymVideos[exerciseId]
+const videoIdFor = (exerciseId: string): string | undefined => exerciseVideos[exerciseId] ?? gymVideos[exerciseId]
 
 /**
  * Video tutorial dell'esercizio. Mostra prima l'anteprima e carica il player YouTube
