@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import Screen from '../components/Screen'
+import ExerciseVideo from '../components/ExerciseVideo'
 import { gymExercises } from '../gym/exercises'
 import {
   finishDraft, fmtKg, formatSets, gymDraftStore, gymPlanStore, gymSessionsStore, lastLog,
@@ -37,6 +38,7 @@ export default function GymSessionScreen() {
   const [rest, setRest] = useState<{ until: number; total: number } | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const [confirmQuit, setConfirmQuit] = useState(false)
+  const [videoOf, setVideoOf] = useState<string | null>(null)
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -120,6 +122,7 @@ export default function GymSessionScreen() {
                 <strong className="upper">{e?.name}</strong>
                 <span className="muted small">Obiettivo {ex.planned} × {ex.repMin}–{ex.repMax} · recupero {ex.restSec}s</span>
               </div>
+              {e && <button className="pill pill--video" onClick={() => setVideoOf(ex.exerciseId)} aria-label={`Guarda il video: ${e.name}`}>▶ Video</button>}
             </div>
             {last && last.sets.length > 0 && <span className="muted small">Ultima volta: {formatSets(last.sets)}</span>}
             <div className="sets">
@@ -164,6 +167,19 @@ export default function GymSessionScreen() {
           <strong>{Math.floor(restLeft / 60)}:{String(restLeft % 60).padStart(2, '0')}</strong>
           <button onClick={() => setRest({ ...rest, until: rest.until + 30_000, total: rest.total + 30 })}>+30s</button>
           <button onClick={() => setRest(null)}>Salta</button>
+        </div>
+      )}
+
+      {videoOf && gymExercises[videoOf] && (
+        <div className="sheet" role="dialog" aria-label={`Video: ${gymExercises[videoOf].name}`} onClick={() => setVideoOf(null)}>
+          <div className="sheet__body" onClick={(ev) => ev.stopPropagation()}>
+            <div className="card__head">
+              <h2>{gymExercises[videoOf].name}</h2>
+              <button className="player__close" onClick={() => setVideoOf(null)} aria-label="Chiudi video">✕</button>
+            </div>
+            <p className="muted small">{gymExercises[videoOf].tip}</p>
+            <ExerciseVideo exercise={gymExercises[videoOf]} gym autoplay />
+          </div>
         </div>
       )}
     </Screen>
