@@ -1,15 +1,23 @@
 import { useState } from 'react'
 import { exerciseVideos } from '../data/videos'
-import type { Exercise } from '../data/types'
+import { gymVideos } from '../gym/videos'
+
+/** Id del video YouTube di un esercizio (a corpo libero o da palestra), se c'è. */
+export const videoIdFor = (exerciseId: string): string | undefined => exerciseVideos[exerciseId] ?? gymVideos[exerciseId]
 
 /**
  * Video tutorial dell'esercizio. Mostra prima l'anteprima e carica il player YouTube
  * solo al tocco, così la pagina resta leggera e non si usano dati senza volerlo.
  */
-export default function ExerciseVideo({ exercise, autoplay = false }: { exercise: Exercise; autoplay?: boolean }) {
-  const id = exerciseVideos[exercise.id]
+export default function ExerciseVideo({ exercise, autoplay = false, gym = false }: {
+  exercise: { id: string; name: string }
+  autoplay?: boolean
+  /** Esercizio da palestra: la ricerca su YouTube aggiunge "palestra" invece di "esercizio". */
+  gym?: boolean
+}) {
+  const id = videoIdFor(exercise.id)
   const [playing, setPlaying] = useState(autoplay)
-  const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(`come fare ${exercise.name} esercizio`)}`
+  const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(`come fare ${exercise.name} ${gym ? 'palestra' : 'esercizio'}`)}`
 
   if (!id) {
     return <a className="video-links" href={search} target="_blank" rel="noreferrer">Cerca un video su YouTube ↗</a>

@@ -1,0 +1,58 @@
+// Video tutorial YouTube per gli esercizi della Palestra (id del video).
+// Tutorial brevi "how to" sulla tecnica; se uno non fosse più disponibile,
+// l'app offre comunque il link per cercarne altri su YouTube.
+export const gymVideos: Record<string, string> = {
+  // Gambe
+  'back-squat': 'yUm28cOUXNo',
+  'leg-press': 'K5n2vg3oZa4',
+  'goblet-squat': 'JO7D6GJ98wY',
+  'hack-squat': 'hglQExHCM9Q',
+  'stacco-rumeno': 'rhizsPqfepE',
+  'stacco-terra': 'ZXtwxvBAMHQ',
+  'hip-thrust': 'GHzDf35dl6w',
+  'affondi-manubri': '9gglI77Kzq8',
+  'bulgarian-split': 'VPhhE6bBzZE',
+  'step-up': '9ZknEYboBOQ',
+  'leg-extension': 'ECt7bZ9zc4c',
+  'sissy-squat': 'iJva8XWYgvU',
+  'leg-curl-sdraiato': 'SbSNUXPRkc8',
+  'leg-curl-seduto': 'SjqyLjxSlCY',
+  abductor: 'afpCTlFdyl8',
+  'kickback-cavo': '5jJNfIlKTmg',
+  'calf-in-piedi': 'ucy86plaufg',
+  'calf-seduto': 'smyXy_dhXo8',
+  // Petto
+  'panca-piana': 'rT7DgCr-3pg',
+  'panca-manubri': 'sTYWWaunX8o',
+  'chest-press': 'CIykDiF4sfg',
+  'panca-inclinata': 'OC7Qs_SAO2E',
+  'croci-cavi': 'Hh7UC-I3k_U',
+  'dip-parallele': 'pZIQx_E7QXU',
+  // Spalle
+  'military-press': '3VpI0V_9D0Y',
+  'shoulder-press-manubri': 'WKEl69bIGus',
+  'arnold-press': 'HBo3hhGD-cA',
+  'alzate-laterali': 'XPPfnSEATJA',
+  'alzate-cavo': 'TamcQzxCe7o',
+  'face-pull': 'eTCBSFlCJ_s',
+  'reverse-fly': 'e4dJ1QoxUtI',
+  // Schiena
+  'lat-machine': 'CAwf7n6Luuc',
+  trazioni: '9yVGh3XbJ34',
+  'lat-presa-stretta': 'IjoFCmLX7z0',
+  'rematore-bilanciere': 'vT2GjY_Umpw',
+  pulley: 'lJoozxC0Rns',
+  'rematore-manubrio': 'pYcpY20QaE8',
+  // Braccia
+  'curl-bilanciere': 'QZEqB6wUPxQ',
+  'curl-manubri': 'LRqYf6KtLOk',
+  'hammer-curl': 'CFBZ4jN1CMI',
+  pushdown: '_w-HpW70nSQ',
+  'french-press': 'tj81tVq3wLo',
+  'estensioni-sopra': 'IJ6J7EKprsc',
+  // Addome
+  'crunch-cavo': 'NJQROeaBiVE',
+  'plank-gym': 'BQu26ABuVS0',
+  'leg-raise-sbarra': 'Yrtvs-nEnk0',
+  'pallof-press': 'SY5lRzBPtM4',
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Screen, { Placeholder } from '../components/Screen'
+import ExerciseVideo from '../components/ExerciseVideo'
 import { gymExercises, gymMuscleLabels } from '../gym/exercises'
 import {
   areaIcons, areaLabels, CYCLE_WEEKS, createPlan, fmtKg, formatSets, goalHints, goalIcons, goalLabels,
@@ -172,10 +173,7 @@ function PlanOverview({ plan, onEdit }: { plan: GymPlan; onEdit: () => void }) {
                         Muscoli: {[e.primary, ...e.secondary].map((m) => gymMuscleLabels[m]).join(', ')}
                         {it.boost ? ` · aggiunto perché ${gymMuscleLabels[it.boost].toLowerCase()} è il gruppo meno allenato` : ''}
                       </span>
-                      <a className="video-links" target="_blank" rel="noreferrer"
-                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`come fare ${e.name} palestra`)}`}>
-                        Cerca un video su YouTube ↗
-                      </a>
+                      <ExerciseVideo exercise={e} gym />
                     </div>
                   )}
                 </li>

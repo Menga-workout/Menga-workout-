@@ -434,3 +434,4 @@ button.button { cursor: pointer; padding: 0 16px; font-family: inherit; }
 .gym-bar { margin-top: 0; }
 .gym-bar > div { background: var(--accent); }
 .rest-spacer { height: 64px; }
+.gym-ex .step__top .pill--video { margin-left: auto; flex-shrink: 0; align-self: center; }
