@@ -5,6 +5,7 @@ import { estimateSeconds } from '../data/workouts'
 import { dayKey, historyStore } from '../data/history'
 import WeeklyGoal from '../components/WeeklyGoal'
 import ChallengeCarousel from '../components/ChallengeCarousel'
+import { categoryInfo, categoryOrder } from '../data/challenges'
 import { SessionList } from './History'
 import { gymPlanStore, planTitle } from '../gym/plan'
 
@@ -41,7 +42,15 @@ export default function Home() {
 
       <WeeklyGoal now={now} />
 
-      <h2 className="section-title">Sfide</h2>
+      <div className="section-row">
+        <h2 className="section-title">Sfide</h2>
+        <Link to="/sfide" className="see-all">Vedi tutte ›</Link>
+      </div>
+      <div className="chips">
+        {categoryOrder.map((k) => (
+          <Link key={k} to={`/sfide?cat=${k}`} className="chip">{categoryInfo[k].icon} {categoryInfo[k].label}</Link>
+        ))}
+      </div>
       <ChallengeCarousel />
 
       <h2 className="section-title">Allenamento di oggi</h2>
