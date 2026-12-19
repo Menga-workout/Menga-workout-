@@ -1,6 +1,7 @@
 import { presetWorkouts } from './presets'
 import { focusWorkout, focusMuscles, levels } from './focus'
 import { challengeWorkout, parseChallengeWorkoutId } from './challenges'
+import { bellyWorkout, parseBellyId } from './belly'
 import { levelLabels, muscleLabels } from './exercises'
 import type { Level, Muscle } from './types'
 import { createStore } from './storage'
@@ -29,6 +30,8 @@ export function findWorkout(id: string | undefined): Workout | undefined {
   }
   const ch = parseChallengeWorkoutId(id)
   if (ch) return challengeWorkout(ch.challenge, ch.day)
+  const belly = parseBellyId(id)
+  if (belly) return bellyWorkout(belly)
   return presetWorkouts.find((w) => w.id === id) ?? customWorkoutsStore.get().find((w) => w.id === id)
 }
 

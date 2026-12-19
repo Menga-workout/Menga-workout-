@@ -36,7 +36,7 @@ export const tabRoots = ['/', '/schede', '/palestra', '/esercizi', '/storico', '
 
 export function tabOf(pathname: string): string | null {
   if (pathname.startsWith('/player')) return null
-  if (pathname.startsWith('/sfide')) return '/'
+  if (pathname.startsWith('/sfide') || pathname.startsWith('/pancia')) return '/'
   return tabRoots.find((r) => r !== '/' && (pathname === r || pathname.startsWith(r + '/'))) ?? (pathname === '/' ? '/' : null)
 }
 

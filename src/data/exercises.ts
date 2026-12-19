@@ -36,6 +36,9 @@ const list: Exercise[] = [
   { id: 'leg-raise', name: 'Sollevamento gambe', icon: '🦵', muscles: ['core'], level: 'intermedio', description: 'Supino, gambe tese: sollevale fino a 90° e scendi lentamente senza toccare terra.' },
   { id: 'dead-bug', name: 'Dead bug', icon: '🐞', muscles: ['core'], level: 'principiante', description: 'Supino con braccia e ginocchia in alto: estendi braccio e gamba opposti tenendo la schiena a terra.' },
   { id: 'russian-twist', name: 'Russian twist', icon: '🔄', muscles: ['core'], level: 'intermedio', description: 'Seduto con il busto inclinato indietro, ruota il busto da un lato all’altro.' },
+  { id: 'reverse-crunch', name: 'Crunch inverso', icon: '🔃', muscles: ['core'], level: 'principiante', description: 'Supino, ginocchia piegate in alto: porta le ginocchia verso il petto staccando il bacino da terra, poi scendi piano.' },
+  { id: 'bird-dog', name: 'Bird dog', icon: '🐕', muscles: ['core', 'schiena'], level: 'principiante', description: 'A quattro zampe, estendi braccio e gamba opposti tenendo schiena piatta e bacino fermo. Alterna i lati.' },
+  { id: 'vacuum', name: 'Vacuum addominale', icon: '🎈', muscles: ['core'], level: 'principiante', description: 'In piedi o a quattro zampe: espira tutta l’aria e porta l’ombelico verso la colonna. Tieni respirando piano. Rinforza il muscolo che “contiene” la pancia.' },
   { id: 'hollow-hold', name: 'Hollow hold', icon: '🍌', muscles: ['core'], level: 'avanzato', description: 'Supino, solleva spalle e gambe tese formando una banana e tieni la posizione.' },
 ]
 

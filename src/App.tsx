@@ -11,6 +11,7 @@ import ChallengeDetail from './screens/ChallengeDetail'
 import Challenges from './screens/Challenges'
 import Gym from './screens/Gym'
 import GymSessionScreen from './screens/GymSession'
+import Belly from './screens/Belly'
 import { useNavMemory } from './nav/useNavMemory'
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/player/:id" element={<Player />} />
           <Route path="/sfide" element={<Challenges />} />
           <Route path="/sfide/:id" element={<ChallengeDetail />} />
+          <Route path="/pancia" element={<Belly />} />
           <Route path="/palestra" element={<Gym />} />
           <Route path="/palestra/seduta" element={<GymSessionScreen />} />
           <Route path="/storico" element={<History />} />
