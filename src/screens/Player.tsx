@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import ExerciseVideo from '../components/ExerciseVideo'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { exercises } from '../data/exercises'
@@ -10,30 +10,67 @@ import { buildTimeline, formatTime } from '../player/timeline'
 import { usePlayer } from '../player/usePlayer'
 import { unlockAudio } from '../player/feedback'
 import { useWakeLock } from '../player/useWakeLock'
+import { activeProgress, playerProgressStore } from '../player/progress'
 
 export default function Player() {
   const { id } = useParams()
   const workout = findWorkout(id)
   if (!workout) return <Navigate to="/schede" replace />
-  // key: se cambia scheda, il player riparte da zero.
-  return <PlayerView key={workout.id} workout={workout} />
+  return <PlayerRun workout={workout} />
 }
 
-function PlayerView({ workout }: { workout: Workout }) {
+function PlayerRun({ workout }: { workout: Workout }) {
+  const [run, setRun] = useState(0)
+  const restart = () => {
+    playerProgressStore.set(null)
+    setRun((n) => n + 1)
+  }
+  // key: se cambia scheda o ricominci, il player riparte da zero.
+  return <PlayerView key={`${workout.id}-${run}`} workout={workout} onRestart={restart} />
+}
+
+function PlayerView({ workout, onRestart }: { workout: Workout; onRestart: () => void }) {
   const navigate = useNavigate()
   const phases = useMemo(() => buildTimeline(workout), [workout])
+  // Se avevi lasciato questa scheda a metà, riparti dalla stessa fase (in pausa).
+  const [saved] = useState(() => {
+    const s = activeProgress(playerProgressStore.get())
+    return s && s.workoutId === workout.id
+      ? { index: s.index, remaining: s.remaining, startedAt: s.startedAt ? new Date(s.startedAt).getTime() : null }
+      : undefined
+  })
   const p = usePlayer(phases, (durationSec) => {
+    playerProgressStore.set(null)
     addSession({ workoutId: workout.id, workoutName: workout.name, finishedAt: new Date().toISOString(), durationSec })
     markChallengeDay(workout.id)
-  })
+  }, saved)
+
+  // Salvo i progressi a ogni cambio di fase, pausa e ogni secondo che passa.
+  const snapshotRef = useRef(p.snapshot)
+  useEffect(() => { snapshotRef.current = p.snapshot })
+  const touched = useRef(saved != null)
+  const second = Math.ceil(p.remaining)
+  useEffect(() => {
+    if (p.finished) return
+    if (p.index > 0 || p.running) touched.current = true
+    if (!touched.current) return // aperto e richiuso senza iniziare: niente da riprendere
+    const snap = snapshotRef.current()
+    playerProgressStore.set({
+      workoutId: workout.id, index: snap.index, remaining: snap.remaining,
+      startedAt: snap.startedAt ? new Date(snap.startedAt).toISOString() : null, savedAt: new Date().toISOString(),
+    })
+  }, [workout.id, p.index, p.running, p.finished, second])
   useWakeLock(p.running)
+  const [showResumed, setShowResumed] = useState(saved != null)
+  if (showResumed && (p.running || p.index !== saved?.index)) setShowResumed(false)
   const [showVideo, setShowVideo] = useState(false)
   const openVideo = () => {
     if (p.running) p.toggle() // il timer si mette in pausa mentre guardi il video
     setShowVideo(true)
   }
 
-  const close = () => navigate('/')
+  // Chiudi: torni alla pagina da cui eri partito (con lo stesso scroll), altrimenti alla Home.
+  const close = () => ((window.history.state?.idx ?? 0) > 0 ? navigate(-1) : navigate('/'))
 
   if (p.finished) {
     return (
@@ -43,7 +80,7 @@ function PlayerView({ workout }: { workout: Workout }) {
         <h1>Allenamento completato!</h1>
         <p className="muted">{workout.name} · {formatTime(p.elapsedTotal)}</p>
         <p className="muted small">Salvato nello storico.</p>
-        <button className="button button--wide" onClick={close}>Torna alla Home</button>
+        <button className="button button--wide" onClick={() => navigate('/')}>Torna alla Home</button>
       </section>
     )
   }
@@ -65,6 +102,13 @@ function PlayerView({ workout }: { workout: Workout }) {
         <button className="player__close" onClick={close} aria-label="Chiudi">✕</button>
       </header>
       <div className="player__bar"><div style={{ width: `${((p.index + 1) / p.total) * 100}%` }} /></div>
+
+      {showResumed && (
+        <div className="player__resumed" role="status">
+          <span>Ripreso da dove avevi lasciato</span>
+          <button className="pill" onClick={onRestart}>Ricomincia</button>
+        </div>
+      )}
 
       <div className="player__main">
         <p className="player__phase">{label}</p>

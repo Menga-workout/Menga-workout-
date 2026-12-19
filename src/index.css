@@ -445,3 +445,10 @@ a.chip { text-decoration: none; }
 .day-steps li { display: flex; align-items: center; gap: 10px; }
 .day-steps__icon { width: 28px; text-align: center; font-size: 1.2rem; }
 .day-steps__name { flex: 1; }
+
+/* Riprendere da dove avevi lasciato */
+.resume-card { flex-direction: row; align-items: center; gap: 8px; border-color: var(--accent); padding: 0; }
+.resume-card__main { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; color: var(--text); text-decoration: none; min-width: 0; }
+.resume-card__x { background: transparent; border: 0; color: var(--muted); font-size: 1.1rem; padding: 14px 16px; cursor: pointer; }
+.player__resumed { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card, rgba(255,255,255,0.06)); font-size: 0.9rem; }
+.player__resumed .pill { border: 0; font: inherit; font-size: 0.8rem; cursor: pointer; }
