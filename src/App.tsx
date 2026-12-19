@@ -8,6 +8,7 @@ import History from './screens/History'
 import Settings from './screens/Settings'
 import WorkoutEditor from './screens/WorkoutEditor'
 import ChallengeDetail from './screens/ChallengeDetail'
+import Challenges from './screens/Challenges'
 import Gym from './screens/Gym'
 import GymSessionScreen from './screens/GymSession'
 
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/schede/nuova" element={<WorkoutEditor />} />
           <Route path="/schede/:id" element={<WorkoutEditor />} />
           <Route path="/player/:id" element={<Player />} />
+          <Route path="/sfide" element={<Challenges />} />
           <Route path="/sfide/:id" element={<ChallengeDetail />} />
           <Route path="/palestra" element={<Gym />} />
           <Route path="/palestra/seduta" element={<GymSessionScreen />} />

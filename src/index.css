@@ -435,3 +435,13 @@ button.button { cursor: pointer; padding: 0 16px; font-family: inherit; }
 .gym-bar > div { background: var(--accent); }
 .rest-spacer { height: 64px; }
 .gym-ex .step__top .pill--video { margin-left: auto; flex-shrink: 0; align-self: center; }
+
+/* --- Elenco sfide per obiettivo --- */
+.challenge--wide { flex: none; min-height: 180px; }
+.see-all { color: var(--accent-2); text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.9rem; }
+a.chip { text-decoration: none; }
+.benefits { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.day-steps { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.day-steps li { display: flex; align-items: center; gap: 10px; }
+.day-steps__icon { width: 28px; text-align: center; font-size: 1.2rem; }
+.day-steps__name { flex: 1; }

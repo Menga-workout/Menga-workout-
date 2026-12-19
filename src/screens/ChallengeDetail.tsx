@@ -1,13 +1,14 @@
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import Screen from '../components/Screen'
-import { challengeProgress, challenges, challengeWorkout, isRestDay, nextDay } from '../data/challenges'
+import { categoryInfo, challengeById, challengeProgress, challengeWorkout, isRestDay, nextDay } from '../data/challenges'
+import { exercises, levelLabels } from '../data/exercises'
 import { estimateSeconds } from '../data/workouts'
 
 export default function ChallengeDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const progress = challengeProgress.use()
-  const c = challenges.find((x) => x.id === id)
+  const c = challengeById(id)
   if (!c) return <Navigate to="/" replace />
 
   const done = progress[c.id] ?? 0
@@ -16,7 +17,14 @@ export default function ChallengeDetail() {
   const today = challengeWorkout(c, next)
 
   return (
-    <Screen title={c.title} subtitle={`${c.subtitle} · ${c.description}`}>
+    <Screen title={c.title} subtitle={c.description}>
+      <div className="card">
+        <div className="card__head">
+          <strong className="upper">{categoryInfo[c.category].icon} {categoryInfo[c.category].label} · {c.days} giorni</strong>
+          <span className={`badge badge--${c.level}`}>{levelLabels[c.level]}</span>
+        </div>
+        <ul className="benefits">{c.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
+      </div>
       <div className="card">
         <div className="card__head">
           <strong className="streak__title">Avanzamento</strong>
@@ -46,6 +54,18 @@ export default function ChallengeDetail() {
         <div className="card">
           <h2>Giorno {next}</h2>
           <p className="muted">{today.steps.length} esercizi · {today.rounds} giri · ~{Math.round(estimateSeconds(today) / 60)} min</p>
+          <ul className="day-steps">
+            {today.steps.map((st, i) => {
+              const ex = exercises[st.exerciseId]
+              return (
+                <li key={i}>
+                  <span className="day-steps__icon" aria-hidden="true">{ex?.icon}</span>
+                  <span className="day-steps__name">{ex?.name ?? st.exerciseId}</span>
+                  <span className="muted">{st.kind === 'time' ? `${st.seconds}s` : `×${st.reps}`}</span>
+                </li>
+              )
+            })}
+          </ul>
           <Link to={`/player/${today.id}`} className="button">Inizia il giorno {next}</Link>
         </div>
       )}
