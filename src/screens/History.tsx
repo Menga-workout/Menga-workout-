@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Screen, { Placeholder } from '../components/Screen'
 import { bestStreak, dayKey, formatDuration, formatWhen, historyStore, streak } from '../data/history'
 import { estimateKcal } from '../data/weight'
-import WeightCard from '../components/WeightCard'
+import WeightCard, { WaistCard } from '../components/WeightCard'
 
 const weekdays = ['L', 'M', 'M', 'G', 'V', 'S', 'D']
 const monthFmt = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric' })
@@ -62,6 +62,7 @@ export default function History() {
       </div>
 
       <WeightCard />
+      <WaistCard />
 
       <h2 className="section-title">Allenamenti</h2>
       {sessions.length === 0 && <Placeholder>Completa un allenamento e lo vedrai qui.</Placeholder>}

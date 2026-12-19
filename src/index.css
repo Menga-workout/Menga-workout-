@@ -452,3 +452,33 @@ a.chip { text-decoration: none; }
 .resume-card__x { background: transparent; border: 0; color: var(--muted); font-size: 1.1rem; padding: 14px 16px; cursor: pointer; }
 .player__resumed { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card, rgba(255,255,255,0.06)); font-size: 0.9rem; }
 .player__resumed .pill { border: 0; font: inherit; font-size: 0.8rem; cursor: pointer; }
+
+/* --- Pancia piatta --- */
+.text-success { color: var(--success); }
+.belly-note { border-left: 4px solid var(--accent); }
+.belly-note p { margin: 0; }
+.belly-phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.belly-phase {
+  text-align: center; font-size: 0.75rem; text-transform: uppercase; padding: 6px 2px; border-radius: 8px;
+  background: var(--surface-2); color: var(--muted);
+}
+.belly-phase--done { background: rgba(46, 204, 113, 0.15); color: var(--success); }
+.belly-phase--on { background: var(--accent); color: #fff; }
+.belly-week { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.belly-day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; border-radius: 12px;
+  background: var(--surface-2); color: var(--muted); border: 2px solid transparent; text-align: center; font-size: 1.2rem;
+}
+.belly-day .small { font-size: 0.7rem; text-transform: uppercase; }
+.belly-day--done { background: var(--success); color: #10301d; }
+.belly-day--next { border-color: var(--accent); color: var(--text); }
+.walk-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.walk-day {
+  aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-weight: 700; font-size: 0.85rem;
+  background: var(--surface-2); color: var(--muted); border: 2px solid transparent;
+}
+.walk-day--on { background: var(--success); color: #10301d; }
+.walk-day--today { border-color: var(--accent); }
+.tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tips li { display: flex; gap: 10px; align-items: flex-start; }
+.tips__icon { font-size: 1.3rem; width: 28px; text-align: center; flex: none; }

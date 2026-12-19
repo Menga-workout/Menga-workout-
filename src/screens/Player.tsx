@@ -6,6 +6,7 @@ import type { Workout } from '../data/types'
 import { findWorkout } from '../data/workouts'
 import { addSession } from '../data/history'
 import { markChallengeDay } from '../data/challenges'
+import { markBellySession } from '../data/belly'
 import { buildTimeline, formatTime } from '../player/timeline'
 import { usePlayer } from '../player/usePlayer'
 import { unlockAudio } from '../player/feedback'
@@ -43,6 +44,7 @@ function PlayerView({ workout, onRestart }: { workout: Workout; onRestart: () =>
     playerProgressStore.set(null)
     addSession({ workoutId: workout.id, workoutName: workout.name, finishedAt: new Date().toISOString(), durationSec })
     markChallengeDay(workout.id)
+    markBellySession(workout.id)
   }, saved)
 
   // Salvo i progressi a ogni cambio di fase, pausa e ogni secondo che passa.

@@ -10,6 +10,7 @@ import { SessionList } from './History'
 import { gymDraftStore, gymPlanStore, planTitle } from '../gym/plan'
 import { activeProgress, playerProgressStore } from '../player/progress'
 import { findWorkout } from '../data/workouts'
+import { BELLY_SESSIONS, bellyStore, kindInfo, sessionKind, weekOf } from '../data/belly'
 
 const minutesOf = (id: string) => {
   const w = presetWorkouts.find((x) => x.id === id)!
@@ -24,6 +25,7 @@ export default function Home() {
   const gymDraft = gymDraftStore.use()
   const progress = activeProgress(playerProgressStore.use())
   const inProgress = progress ? findWorkout(progress.workoutId) : undefined
+  const belly = bellyStore.use()
   const [now] = useState(() => new Date())
   const [maxMin, setMaxMin] = useState<number | null>(null)
 
@@ -83,6 +85,19 @@ export default function Home() {
         {doneToday.has(featured.id) && <span className="pill pill--success">✓ Completato oggi</span>}
         <Link to={`/player/${featured.id}`} className="button">Inizia allenamento</Link>
       </div>
+
+      <Link to="/pancia" className="row focus-row">
+        <span className="focus-row__badge" aria-hidden="true">🎯</span>
+        <span className="row__body">
+          <strong className="upper">Pancia piatta</strong>
+          <span className="muted small">
+            {belly.done === 0 ? 'Programma di 8 settimane: brucia, rinforza, cammina'
+              : belly.done >= BELLY_SESSIONS ? 'Programma completato 🏆'
+              : `Settimana ${weekOf(belly.done + 1)} · prossimo: ${kindInfo[sessionKind(belly.done + 1).kind].label}`}
+          </span>
+        </span>
+        <span className="muted">›</span>
+      </Link>
 
       <Link to="/palestra" className="row focus-row">
         <span className="focus-row__badge" aria-hidden="true">🏋️</span>
