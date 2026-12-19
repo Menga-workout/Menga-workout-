@@ -6,19 +6,25 @@ import { beep, vibrate } from './feedback'
  * Stato del player. Il tempo residuo si calcola da un istante di fine (Date.now),
  * così il timer resta preciso anche se il browser rallenta gli intervalli.
  */
-export function usePlayer(phases: Phase[], onFinish?: (durationSec: number) => void) {
+export type PlayerResume = { index: number; remaining: number; startedAt: number | null }
+
+export function usePlayer(phases: Phase[], onFinish?: (durationSec: number) => void, resume?: PlayerResume) {
   const onFinishRef = useRef(onFinish)
   useEffect(() => {
     onFinishRef.current = onFinish
   })
   const finishedRef = useRef(false)
-  const [index, setIndex] = useState(0)
+  const start = resume && resume.index >= 0 && resume.index < phases.length ? resume : null
+  const [index, setIndex] = useState(start?.index ?? 0)
   const [running, setRunning] = useState(false)
   const [finished, setFinished] = useState(false)
-  const [remaining, setRemaining] = useState<number>(phases[0]?.seconds ?? 0)
+  const [remaining, setRemaining] = useState<number>(() => {
+    const full = phases[start?.index ?? 0]?.seconds ?? 0
+    return start && start.remaining > 0 ? Math.min(full, start.remaining) : full
+  })
   const endAt = useRef<number | null>(null)
   const lastBeep = useRef<number | null>(null)
-  const startedAt = useRef<number | null>(null)
+  const startedAt = useRef<number | null>(start?.startedAt ?? null)
   const [elapsedTotal, setElapsedTotal] = useState(0)
 
   const phase = phases[index] as Phase | undefined
@@ -87,5 +93,12 @@ export function usePlayer(phases: Phase[], onFinish?: (durationSec: number) => v
   const next = () => goTo(index + 1)
   const prev = () => goTo(index - 1)
 
-  return { phase, index, total: phases.length, remaining, running, finished, elapsedTotal, toggle, next, prev }
+  /** Istantanea per salvare i progressi (tempo residuo aggiornato all'istante). */
+  const snapshot = (): PlayerResume => ({
+    index,
+    remaining: endAt.current != null ? Math.max(0, (endAt.current - Date.now()) / 1000) : remaining,
+    startedAt: startedAt.current,
+  })
+
+  return { snapshot, phase, index, total: phases.length, remaining, running, finished, elapsedTotal, toggle, next, prev }
 }

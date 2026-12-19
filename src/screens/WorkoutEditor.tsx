@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Screen from '../components/Screen'
 import { exerciseList, exercises } from '../data/exercises'
 import type { Workout, WorkoutStep } from '../data/types'
 import { findWorkout, newId, useCustomWorkouts } from '../data/workouts'
+import { createStore } from '../data/storage'
+
+/** Bozza della scheda in modifica: se esci per sbaglio, la ritrovi com'era. */
+const editorDraftStore = createStore<{ key: string; workout: Workout } | null>('menga.editorDraft', null)
 
 const empty = (): Workout => ({
   id: newId(), name: '', custom: true, rounds: 3, restBetweenSteps: 15, restBetweenRounds: 60,
@@ -30,9 +34,20 @@ export default function WorkoutEditor() {
   const navigate = useNavigate()
   const { save } = useCustomWorkouts()
   const existing = id ? findWorkout(id) : undefined
-  const [w, setW] = useState<Workout>(() => (existing?.custom ? structuredClone(existing) : empty()))
+  const draftKey = id ?? 'nuova'
+  const [w, setW] = useState<Workout>(() => {
+    const draft = editorDraftStore.get()
+    if (draft && draft.key === draftKey) return draft.workout
+    return existing?.custom ? structuredClone(existing) : empty()
+  })
+  const [dirty, setDirty] = useState(false)
+  useEffect(() => { if (dirty) editorDraftStore.set({ key: draftKey, workout: w }) }, [dirty, draftKey, w])
+  const leave = (to: string) => {
+    editorDraftStore.set(null)
+    navigate(to)
+  }
 
-  const set = (patch: Partial<Workout>) => setW((cur) => ({ ...cur, ...patch }))
+  const set = (patch: Partial<Workout>) => { setDirty(true); setW((cur) => ({ ...cur, ...patch })) }
   const setStep = (i: number, step: WorkoutStep) => set({ steps: w.steps.map((s, j) => (j === i ? step : s)) })
   const move = (i: number, d: -1 | 1) => {
     const steps = [...w.steps]
@@ -44,7 +59,7 @@ export default function WorkoutEditor() {
   const submit = () => {
     if (!valid) return
     save({ ...w, name: w.name.trim(), custom: true })
-    navigate('/schede')
+    leave('/schede')
   }
 
   return (
@@ -92,7 +107,7 @@ export default function WorkoutEditor() {
 
       <div className="card__actions">
         <button className="button" disabled={!valid} onClick={submit}>Salva</button>
-        <button className="button button--ghost" onClick={() => navigate(-1)}>Annulla</button>
+        <button className="button button--ghost" onClick={() => leave('/schede')}>Annulla</button>
       </div>
     </Screen>
   )

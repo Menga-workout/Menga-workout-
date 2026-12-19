@@ -11,9 +11,11 @@ import ChallengeDetail from './screens/ChallengeDetail'
 import Challenges from './screens/Challenges'
 import Gym from './screens/Gym'
 import GymSessionScreen from './screens/GymSession'
+import { useNavMemory } from './nav/useNavMemory'
 
 export default function App() {
   const { pathname } = useLocation()
+  useNavMemory()
   // Il player è a schermo intero: niente barra di navigazione.
   const fullscreen = pathname.startsWith('/player')
 

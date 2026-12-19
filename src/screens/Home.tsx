@@ -7,7 +7,9 @@ import WeeklyGoal from '../components/WeeklyGoal'
 import ChallengeCarousel from '../components/ChallengeCarousel'
 import { categoryInfo, categoryOrder } from '../data/challenges'
 import { SessionList } from './History'
-import { gymPlanStore, planTitle } from '../gym/plan'
+import { gymDraftStore, gymPlanStore, planTitle } from '../gym/plan'
+import { activeProgress, playerProgressStore } from '../player/progress'
+import { findWorkout } from '../data/workouts'
 
 const minutesOf = (id: string) => {
   const w = presetWorkouts.find((x) => x.id === id)!
@@ -19,6 +21,9 @@ const base = import.meta.env.BASE_URL
 export default function Home() {
   const sessions = historyStore.use()
   const gymPlan = gymPlanStore.use()
+  const gymDraft = gymDraftStore.use()
+  const progress = activeProgress(playerProgressStore.use())
+  const inProgress = progress ? findWorkout(progress.workoutId) : undefined
   const [now] = useState(() => new Date())
   const [maxMin, setMaxMin] = useState<number | null>(null)
 
@@ -39,6 +44,22 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {inProgress && (
+        <div className="card resume-card">
+          <Link to={`/player/${inProgress.id}`} className="resume-card__main">
+            <strong className="upper">Allenamento in corso</strong>
+            <span className="muted">{inProgress.name} · tocca per riprendere</span>
+          </Link>
+          <button className="resume-card__x" onClick={() => playerProgressStore.set(null)} aria-label="Lascia perdere l'allenamento in corso">✕</button>
+        </div>
+      )}
+      {gymDraft && gymPlan && gymDraft.planId === gymPlan.id && (
+        <Link to="/palestra/seduta" className="card gym-resume">
+          <strong className="upper">Seduta in palestra in corso</strong>
+          <span className="muted">{gymPlan.days[gymDraft.dayIndex]?.name} · tocca per riprendere</span>
+        </Link>
+      )}
 
       <WeeklyGoal now={now} />
 
